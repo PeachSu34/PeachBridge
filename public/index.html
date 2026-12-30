@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="referrer" content="no-referrer" /><title>
+    PeachBridge · 连接向导</title
+  ><link rel="stylesheet" href="/style.css" />
+  <header>
+    <strong
+      ><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+        <path fill="#ef825c" d="M21 12C-3 3-1 33 20 38c21-5 24-34 1-26" />
+        <path fill="#3f8063" d="M20 11Q19 0 34 2Q31 12 20 11" />
+        <path
+          fill="none"
+          stroke="#fff1dc"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          d="M10 24q10-15 20 0"
+        /></svg
+      >PeachBridge</strong
+    ><button id="lock" hidden>锁定向导</button
+    ><a
+      id="guide"
+      href="https://github.com/PeachSu34/PeachBridge#readme"
+      target="_blank"
+      rel="noopener"
+      >安装说明 ↗</a
+    >
+  </header>
+  <main>
+    <aside>
+      <p class="label">PRIVATE BRIDGE</p>
+      <h1>让你的 Dot<br />住进 Telegram</h1>
+      <p>保留熟悉的对话与记忆。<br />连接后，电脑关机也能聊。</p>
+      <ol>
+        <li>验证部署</li>
+        <li>绑定本人</li>
+        <li>连接 Dot</li>
+        <li>测试收发</li>
+      </ol>
+      <svg class="art" viewBox="0 0 340 124" aria-hidden="true">
+        <circle cx="165" cy="75" r="51" fill="#ffbc8b" />
+        <path fill="#e8805c" d="M0 80Q55 54 104 78T214 86T340 77V124H0" />
+        <path fill="#3b7366" d="M0 103Q49 80 90 100T184 104T340 90V124H0" />
+        <path
+          fill="none"
+          stroke="#284d45"
+          stroke-width="5"
+          d="M0 98Q160 -27 340 98M0 95H340M70 59V98M131 38V98M195 38V98M265 58V98"
+        />
+        <path
+          d="M253 25l57-23-19 43-11-13-12 6 1-12z"
+          fill="#fffaf4"
+          stroke="#284d45"
+          stroke-width="2"
+        />
+        <path
+          d="M268 38l12-6 30-30-41 24"
+          fill="#ffae88"
+          stroke="#284d45"
+          stroke-width="1.5"
+        />
+      </svg>
+    </aside>
+    <section>
+      <p class="label" id="step">01 / 04</p>
+      <div id="view">
+        <h2>进入安装向导</h2>
+        <p>
+          输入你在 Cloudflare 部署时设置的管理密码。请先核对地址栏是自己的
+          Worker。
+        </p>
+        <form id="login">
+          <label for="password">管理密码 · SETUP_PASSWORD</label
+          ><input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            minlength="16"
+            required
+            placeholder="至少 16 位"
+          /><button class="primary">检查机器人 →</button>
+        </form>
+        <details>
+          <summary>密码在哪里？</summary>
+          <p>
+            这是部署时自己设置的密码，别填 Telegram 令牌。忘记后，可在
+            Cloudflare → Workers &amp; Pages → 你的服务 → 设置 →
+            变量和机密中更新 SETUP_PASSWORD。
+          </p>
+        </details>
+      </div>
+      <p role="status" id="note"></p>
+    </section>
+  </main>
+  <footer>
+    仅限本人私聊 · 消息经 Telegram、你的 Cloudflare 和 ChatGPT 处理
+  </footer>
+  <script type="module" src="/app.js"></script>
+</html>

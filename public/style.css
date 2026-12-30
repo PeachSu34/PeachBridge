@@ -1,0 +1,297 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7f6ef;
+  color: #203e38;
+  font:
+    16px/1.7 system-ui,
+    "Microsoft YaHei",
+    sans-serif;
+  --accent: #a94022;
+  --line: #dedfd5;
+  --surface: #fffefa;
+  --soft: #f3f5ee;
+  --muted: #576a62;
+}
+header,
+footer,
+main {
+  width: min(960px, 92%);
+  margin: auto;
+}
+header,
+header strong {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  padding: 32px 0;
+}
+strong {
+  font-size: 21px;
+  letter-spacing: -0.7px;
+  margin-right: auto;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+header a,
+footer {
+  font-size: 14px;
+  color: var(--muted);
+}
+main {
+  display: grid;
+  grid-template-columns: 38% 62%;
+  margin-top: clamp(12px, 6vh, 90px);
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 20px 55px #2743380b;
+}
+aside,
+section {
+  padding: clamp(28px, 4vw, 54px);
+  position: relative;
+  min-width: 0;
+}
+aside {
+  background: #f9e6d6;
+  color: #203e38;
+  padding-bottom: 160px;
+}
+section {
+  align-self: center;
+}
+h1,
+h2 {
+  line-height: 1.26;
+  letter-spacing: -1px;
+  margin: 12px 0 18px;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(27px, 3vw, 38px);
+}
+h2 {
+  font-size: 29px;
+}
+p {
+  margin: 8px 0 20px;
+}
+section p,
+details,
+footer {
+  color: var(--muted);
+}
+.label {
+  font:
+    bold 12px/1.3 ui-monospace,
+    monospace;
+  color: var(--accent);
+  letter-spacing: 2px;
+  margin: 0 0 18px;
+}
+aside .label {
+  color: #984125;
+}
+.art {
+  position: absolute;
+  bottom: -1px;
+  width: 100%;
+  left: 0;
+}
+ol {
+  padding: 0;
+  list-style: none;
+  counter-reset: i;
+  margin: 30px 0 0;
+}
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  color: #685c52;
+  counter-increment: i;
+}
+li:before {
+  content: counter(i);
+  width: 26px;
+  height: 26px;
+  border: 1px solid #bca792;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: bold 13px system-ui;
+}
+li[aria-current] {
+  font-weight: 700;
+  color: #203e38;
+}
+li[aria-current]:before,
+.done:before {
+  background: #245548;
+  color: white;
+  border-color: #245548;
+}
+.done:before {
+  content: "✓";
+}
+button,
+.primary,
+input,
+textarea {
+  display: block;
+  border-radius: 12px;
+  font: inherit;
+  padding: 12px 16px;
+  color: inherit;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  width: 100%;
+  margin: 10px 0;
+  text-align: center;
+}
+button,
+.primary,
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.primary {
+  background: #245548;
+  color: white;
+  text-decoration: none;
+  border-color: transparent;
+  margin: 18px 0 12px;
+}
+.primary:hover {
+  background: #163b32;
+}
+button:hover {
+  border-color: #569485;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+input,
+textarea {
+  text-align: left;
+  background: var(--soft);
+  font-size: 16px;
+}
+textarea {
+  resize: vertical;
+  height: 108px;
+}
+label,
+details,
+#note {
+  font-size: 14px;
+}
+details {
+  margin: 22px 0;
+}
+summary {
+  padding: 6px 0;
+}
+#note {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+  margin: 12px 0 0;
+}
+#note:empty,
+[hidden] {
+  display: none !important;
+}
+#lock {
+  font-size: 13px;
+  width: auto;
+  margin: 0;
+  padding: 7px 12px;
+}
+footer {
+  text-align: center;
+  padding: 26px 0;
+}
+code {
+  overflow-wrap: anywhere;
+}
+*:focus-visible {
+  outline: 3px solid #df875c;
+  outline-offset: 3px;
+}
+@media (max-width: 740px) {
+  header {
+    padding: 18px 0;
+  }
+  header strong {
+    font-size: 18px;
+    gap: 6px;
+  }
+  main {
+    display: block;
+    margin-top: 6px;
+    border-radius: 18px;
+  }
+  aside {
+    padding: 20px;
+  }
+  aside h1 {
+    font-size: 21px;
+    margin: 0;
+  }
+  br,
+  .art,
+  aside p {
+    display: none;
+  }
+  ol {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+  }
+  li {
+    font-size: 12px;
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    margin: 0;
+  }
+  section {
+    padding: 26px 20px;
+  }
+  h2 {
+    font-size: 24px;
+  }
+  footer {
+    font-size: 12px;
+  }
+  #lock:not([hidden]) + a {
+    display: none;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #14221e;
+    color: #f0f5ec;
+    --surface: #1c302b;
+    --soft: #15241f;
+    --muted: #bdcec4;
+    --line: #42574c;
+    --accent: #ffab89;
+  }
+  aside {
+    background: #ebc9af;
+  }
+  .primary {
+    background: #337562;
+  }
+}
